@@ -1,4 +1,4 @@
-package com.example.login.network // Make sure this package name is correct!
+package com.example.login.network
 
 import retrofit2.Response
 import retrofit2.http.Body

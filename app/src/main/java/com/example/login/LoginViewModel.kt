@@ -2,15 +2,15 @@ package com.example.login // Make sure this package name is correct
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.login.network.LoginRequest // Assuming models are in the network package
-import com.example.login.network.RetrofitClient // <-- ADD THIS LINE
+import com.example.login.network.LoginRequest
+import com.example.login.network.RetrofitClient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.regex.Pattern
 
-// Represents the entire state of the login screen
+
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
@@ -25,7 +25,7 @@ class LoginViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState = _uiState.asStateFlow()
 
-    // This line will now work because of the import
+
     private val apiService = RetrofitClient.apiService
 
     fun onEmailChanged(email: String) {
@@ -51,13 +51,12 @@ class LoginViewModel : ViewModel() {
                     // TODO: Save the token securely
                     _uiState.update { it.copy(isLoading = false, loginSuccess = true) }
                 } else {
-                    // Handle API error
+
                     val errorBody = response.errorBody()?.string()
                     // TODO: Parse errorBody to ErrorResponse and set specific error messages
                     _uiState.update { it.copy(passwordError = "Invalid credentials", isLoading = false) }
                 }
             } catch (e: Exception) {
-                // Handle network error
                 _uiState.update { it.copy(passwordError = "Network error", isLoading = false) }
             }
         }

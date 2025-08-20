@@ -27,15 +27,15 @@ class OvalHeaderView @JvmOverloads constructor(
     private val headerTextView: TextView
 
     init {
-        // This is important to allow drawing the custom background
+
         setWillNotDraw(false)
 
-        // Inflate the child views (icon and text) into this custom layout
+
         LayoutInflater.from(context).inflate(R.layout.view_oval_header_content, this, true)
         backButton = findViewById(R.id.headerBackButton)
         headerTextView = findViewById(R.id.headerTitleText)
 
-        // Read custom attributes from XML (like headerText)
+
         attrs?.let {
             val typedArray = context.obtainStyledAttributes(it, R.styleable.OvalHeaderView, 0, 0)
             headerText = typedArray.getString(R.styleable.OvalHeaderView_headerText) ?: "Header"
@@ -53,9 +53,7 @@ class OvalHeaderView @JvmOverloads constructor(
         path.reset()
         path.moveTo(0f, 0f)
         path.lineTo(w, 0f)
-        path.lineTo(w, h * 0.75f) // End the curve a bit above the bottom
-        // A quadratic bezier curve creates a simple arc
-        // Control point is in the middle-bottom to pull the curve down
+        path.lineTo(w, h * 0.75f)
         path.quadTo(w / 2, h * 1.1f, 0f, h * 0.75f)
         path.close()
 
